@@ -5,7 +5,6 @@ permalink: /tags/
 ---
 
 <h1>Tags</h1>
-<ul>
 {% assign tags = site.recipes | map: "tags" | compact | uniq %}
 {% assign flat = "" | split: "" %}
 {% for arr in tags %}
@@ -15,7 +14,18 @@ permalink: /tags/
 {% endfor %}
 {% assign flat = flat | uniq | sort %}
 
+<ul>
 {% for t in flat %}
-  <li><a href="/tags/{{ t | slugify }}/">{{ t }}</a></li>
+  <li><a href="#{{ t | slugify }}">{{ t }}</a></li>
 {% endfor %}
 </ul>
+
+{% for t in flat %}
+  <h2 id="{{ t | slugify }}">{{ t }}</h2>
+  {% assign tagged = site.recipes | where_exp: "r", "r.tags contains t" | sort: "title" %}
+  <ul>
+  {% for r in tagged %}
+    <li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>
+  {% endfor %}
+  </ul>
+{% endfor %}

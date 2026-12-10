@@ -10,7 +10,7 @@ permalink: /rezepte/
   {% assign sorted = site.recipes | sort: "title" %}
   {% for r in sorted %}
     <li>
-      <a href="{{ r.url }}">{{ r.title }}</a>
+      <a href="{{ r.url | relative_url }}">{{ r.title }}</a>
       {% if r.tags %} — {{ r.tags | join: ", " }}{% endif %}
     </li>
   {% endfor %}
